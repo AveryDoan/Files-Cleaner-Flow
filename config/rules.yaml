@@ -1,0 +1,61 @@
+rules:
+  - name: "System Python Interpreter"
+    priority: 1
+    path_starts_with: "/usr/bin/python"
+    category: "Python Runtime"
+    risk: "DANGEROUS"
+    action: "IGNORE"
+    application_hint: "macOS System"
+
+  - name: "Homebrew Python Interpreter"
+    priority: 2
+    path_starts_with: "/opt/homebrew/bin/python"
+    category: "Python Runtime"
+    risk: "DANGEROUS"
+    action: "ANALYZE"
+    application_hint: "Homebrew"
+
+  - name: "User Cache"
+    priority: 10
+    path_starts_with: "~/Library/Caches"
+    min_age_days: 30
+    category: "System Data"
+    risk: "SAFE"
+    action: "CLEAN"
+    application_hint: "Various Applications"
+
+  - name: "User Logs"
+    priority: 10
+    path_starts_with: "~/Library/Logs"
+    min_age_days: 14
+    category: "System Data"
+    risk: "SAFE"
+    action: "CLEAN"
+    application_hint: "System / Applications"
+
+  - name: "Xcode Derived Data"
+    priority: 5
+    path_starts_with: "~/Library/Developer/Xcode/DerivedData"
+    min_age_days: 7
+    category: "Development Artifacts"
+    risk: "SAFE"
+    action: "CLEAN"
+    application_hint: "Xcode"
+
+  - name: "Node Modules (Generic)"
+    priority: 30
+    path_regex: "node_modules$"
+    min_age_days: 60
+    category: "Development Artifacts"
+    risk: "REVIEW"
+    action: "REVIEW"
+    application_hint: "Node.js"
+
+  - name: "Python Virtual Environment (Generic)"
+    priority: 30
+    path_regex: "/(venv|\\.venv|env)$"
+    min_age_days: 90
+    category: "Development Artifacts"
+    risk: "REVIEW"
+    action: "REVIEW"
+    application_hint: "Python"
