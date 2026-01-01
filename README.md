@@ -2,7 +2,7 @@
 
 CleanFlow is a conservative, safety-first desktop utility for macOS designed to analyze, classify, and optionally clean non-critical system data. It prioritizes transparency and user control over aggressive automation.
 
-## 🚀 Key Features
+## Key Features
 
 ### 1. Application-Level Classification
 Users think in apps, not paths. CleanFlow maps files to their owning applications (e.g., Xcode, Spotify, Chrome) to make system health actionable.
@@ -24,16 +24,13 @@ Specifically designed for developers, CleanFlow discovers and classifies Python 
 - **Dry-Run by Default**: Actions are logged but not executed until explicitly confirmed and safety verified.
 - **Immutable Logs**: Every session produces a detailed JSON log for auditing.
 
-## 📸 Screenshots
-*(Add screenshots here)*
-
-## 🛠 Tech Stack
+## Tech Stack
 - **Language**: Python 3.x
 - **UI Framework**: PySide6 (Qt for Python)
 - **Data Handling**: YAML for rules, JSON for session logging
 - **Platform**: macOS (Apple Silicon & Intel)
 
-## 🏁 Getting Started
+## Getting Started
 
 ### Prerequisites
 - macOS
@@ -57,7 +54,7 @@ Run the application from the root directory using the module flag:
 python3 -m src.ui.main
 ```
 
-## 🛡 Security & Privacy
+## Security & Privacy
 - **Local-Only**: No telemetry, no cloud dependencies, no file uploads.
 - **Read-Only Scanner**: The scanner never modifies files during the analysis phase.
 - **Permissions**: Elevation is only requested when strictly necessary for specific cleaning tasks.
